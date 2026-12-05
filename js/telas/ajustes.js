@@ -1,7 +1,7 @@
 // Tela Ajustes: sincronização, PIN, custos fixos, mão de obra, taxas, estoque, aparência e backup.
 import * as C from '../motor/index.js';
 import { gravarJa, lsGravar, salvarLocal } from '../nucleo/armazenamento.js';
-import { S, TABELAS_LOCAIS, VERSAO, cfg, dadosVazios, mediaContas } from '../nucleo/estado.js';
+import { S, TABELAS_LOCAIS, VERSAO, cfg, dadosVazios, lista, mediaContas } from '../nucleo/estado.js';
 import { I } from '../nucleo/icones.js';
 import { abrirFolha, aplicarTema, confirmar, toast } from '../nucleo/interface.js';
 import { excluirRegistro, gravarRegistro } from '../nucleo/registros.js';
@@ -83,6 +83,7 @@ export function telaAjustes() {
     (me !== 'desligado' ? '<div class="grade" style="margin-top:14px"><label class="campo"><span>Avisar sobre validade com antecedência de</span><span class="com-prefixo"><input class="entrada num" data-cfg="diasAlertaValidade" data-n inputmode="numeric" value="' + inNum(cf.diasAlertaValidade) + '"><i class="dir">dias</i></span></label></div>' : '') + '</section>';
   h += '<section class="bloco"><h2>Dados da doceria</h2><p class="explica">Aparecem nos orçamentos e comprovantes para WhatsApp (próxima etapa).</p><div class="grade">' +
     ['nome:Nome', 'instagram:Instagram', 'telefone:Telefone', 'email:E-mail'].map(x => { const [k, r] = x.split(':'); return '<label class="campo"><span>' + r + '</span><input class="entrada" data-cfg="doceria.' + k + '" value="' + esc(dc[k]) + '"></label>'; }).join('') + '</div></section>';
+  h += '<section class="bloco"><h2>Zerar dados financeiros</h2><p class="explica">Exclui todos os lançamentos do Caixa (entradas, saídas, reserva e pró-labore), as contas a pagar e as contas recorrentes' + (modo === 'planilha' ? ', em todos os aparelhos e na planilha' : '') + '. Pedidos e os pagamentos registrados neles, receitas, ingredientes, preços e estoque continuam.</p><div class="acoes"><button type="button" class="btn perigo" data-acao="zerar-financeiro">' + I.lixo + 'Zerar dados financeiros</button></div></section>';
 
   // Aparência
   h += '<h2 class="titulo-grupo">Só neste aparelho</h2><section class="bloco"><h2>Aparência</h2><div class="campo"><span>Tema</span><div class="seg" role="group" aria-label="Tema">' +
@@ -155,7 +156,34 @@ export function resumoDiferencas(a, b) {
 }
 
 // Ações dos botões desta parte (data-acao="...")
+// Tabelas apagadas por "Zerar dados financeiros". Pedidos ficam: os pagamentos são parte do pedido.
+export const TABELAS_FINANCEIRAS = ['lancamentos', 'contasPagar', 'recorrencias'];
+// Três confirmações: aviso, contagem do que sai e a palavra ZERAR digitada.
+export async function zerarFinanceiro() {
+  const n = TABELAS_FINANCEIRAS.reduce((s, t) => s + lista(t).length, 0);
+  if (!n) { toast('Não há dados financeiros para zerar.'); return; }
+  const qtd = (t, um, varios) => { const k = lista(t).length; return k + ' ' + (k === 1 ? um : varios); };
+  if (!await confirmar('Zerar dados financeiros?', 'Todos os lançamentos do Caixa, as contas a pagar e as contas recorrentes serão excluídos' + (S.meta.modo === 'planilha' ? ' em todos os aparelhos e na planilha' : '') + '. Se quiser guardar uma cópia, cancele e use "Exportar backup" antes.', 'Continuar', true)) return;
+  if (!await confirmar('Tem certeza?', 'Saem ' + qtd('lancamentos', 'lançamento', 'lançamentos') + ', ' + qtd('contasPagar', 'conta a pagar', 'contas a pagar') + ' e ' + qtd('recorrencias', 'conta recorrente', 'contas recorrentes') + '. Não dá para desfazer pelo app.', 'Sim, quero zerar', true)) return;
+  const ok = await new Promise(function (res) {
+    let r = false;
+    const d = abrirFolha('Última confirmação', '<form id="f-zerar" style="display:flex;flex-direction:column;gap:12px"><label class="campo"><span>Digite ZERAR para confirmar</span><input class="entrada" name="palavra" autocomplete="off" autocapitalize="characters" required></label><div class="rodape-folha"><button type="button" class="btn sec" data-fechar>Cancelar</button><button class="btn perigo" type="submit">Zerar agora</button></div></form>', function (d) {
+      $('#f-zerar', d).addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (e.target.palavra.value.trim().toUpperCase() !== 'ZERAR') { e.target.palavra.setCustomValidity('Digite ZERAR'); e.target.palavra.reportValidity(); return; }
+        r = true; d.close();
+      });
+      $('#f-zerar', d).palavra.addEventListener('input', e => e.target.setCustomValidity(''));
+    });
+    d.addEventListener('close', () => res(r));
+  });
+  if (!ok) return;
+  TABELAS_FINANCEIRAS.forEach(t => lista(t).forEach(r => excluirRegistro(t, r.id)));
+  toast('Dados financeiros zerados (' + n + ' registros).'); render(false);
+}
+
 export const ACOES_AJUSTES = {
+  'zerar-financeiro': zerarFinanceiro,
   'modo-estoque': function (el) { const c = clone(cfg()); c.estoqueModo = el.dataset.v; gravarRegistro('config', c); render(false); },
   'fonte-fixos': function (el) { const c = clone(cfg()); c.custosFixosFonte = el.dataset.v; gravarRegistro('config', c); render(false); },
   pilula: function () { if (S.meta.modo === 'planilha') sincronizar(); ir('#/ajustes'); },
