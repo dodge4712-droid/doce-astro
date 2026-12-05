@@ -1,7 +1,7 @@
 // Telas de pedidos: lista, filtros, formulário, pagamentos e WhatsApp.
 import * as C from '../motor/index.js';
 import { S, cfg, ctxCalc, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, abrirFolha, cab, confirmar, copiarTexto, toast } from '../nucleo/interface.js';
 import { excluirRegistro, gravarRegistro } from '../nucleo/registros.js';
 import { ir, render, trocarEnderecoSemDesenhar } from '../nucleo/rotas.js';

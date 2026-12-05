@@ -1,7 +1,7 @@
 // Telas de clientes: lista, ficha, cadastro e escolha de cliente no pedido.
 import * as C from '../motor/index.js';
 import { S, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abrirFolha, cab, confirmar, toast } from '../nucleo/interface.js';
 import { excluirRegistro, gravarRegistro } from '../nucleo/registros.js';
 import { ir, render } from '../nucleo/rotas.js';

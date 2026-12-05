@@ -3,7 +3,7 @@
 import { FONTE_CONTAS_FIXAS } from './caixa.js';
 import { mesclarConfig } from './config.js';
 import { dataISO, diasEntre, round2 } from './datas.js';
-import { brl, num, numOk, pct } from './numeros.js';
+import { brl, num, numOk } from './numeros.js';
 import { calcularPedido } from './pedidos.js';
 import { semAcento } from './texto.js';
 

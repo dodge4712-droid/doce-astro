@@ -2,7 +2,7 @@
 import * as C from '../motor/index.js';
 import { S, cfg, ctxCalc, lista } from '../nucleo/estado.js';
 import { I } from '../nucleo/icones.js';
-import { dataBR, esc, hoje } from '../nucleo/util.js';
+import { dataBR, esc } from '../nucleo/util.js';
 import { movsTodos } from '../servicos/caixa.js';
 import { calcProLabore } from '../servicos/financeiro.js';
 import { blocoContasInicio } from './contas.js';
@@ -27,7 +27,7 @@ export function analisarReceitas() {
 }
 export function telaInicio() {
   const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const nRec = lista('receitas').length, nIng = lista('ingredientes').length;
+  const nRec = lista('receitas').length;
   const a = analisarReceitas();
   const cf = cfg();
   const pend = lista('ingredientes').filter(i => i.obs);

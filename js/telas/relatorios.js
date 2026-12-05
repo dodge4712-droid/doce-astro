@@ -1,7 +1,7 @@
 // Tela Caixa → Relatórios: mês a mês, metas, ponto de equilíbrio, rankings e comparação.
 import * as C from '../motor/index.js';
 import { S, cfg, configEfetiva, ctxCalc, lista, mediaContas } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, abrirFolha, cab, toast } from '../nucleo/interface.js';
 import { gravarRegistro } from '../nucleo/registros.js';
 import { render } from '../nucleo/rotas.js';

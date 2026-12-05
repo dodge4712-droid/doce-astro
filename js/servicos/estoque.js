@@ -1,7 +1,6 @@
 // Serviço de estoque: movimentos, saldos, baixas e vitrine.
 import * as C from '../motor/index.js';
 import { S, cfg, ctxCalc, lista } from '../nucleo/estado.js';
-import { p } from '../nucleo/icones.js';
 import { excluirRegistro, gravarRegistro } from '../nucleo/registros.js';
 import { agoraISO, hoje, uid } from '../nucleo/util.js';
 import { nomeCliente } from './pedidos.js';

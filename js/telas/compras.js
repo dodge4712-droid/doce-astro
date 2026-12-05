@@ -1,7 +1,7 @@
 // Tela Loja → Compras: lista do que comprar e compras feitas.
 import * as C from '../motor/index.js';
 import { S, ctxCalc, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, cab } from '../nucleo/interface.js';
 import { ir, render } from '../nucleo/rotas.js';
 import { dataCurta, dataDia, esc, hoje, rotUn } from '../nucleo/util.js';

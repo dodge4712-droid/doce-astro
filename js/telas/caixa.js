@@ -1,7 +1,7 @@
 // Tela Caixa → Movimento: período, filtros, totais, gráfico e lista de entradas e saídas.
 import * as C from '../motor/index.js';
 import { S } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, cab, toast } from '../nucleo/interface.js';
 import { render } from '../nucleo/rotas.js';
 import { $, $$, dataCurta, esc, hoje } from '../nucleo/util.js';
