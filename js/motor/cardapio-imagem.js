@@ -3,7 +3,7 @@
 import { brl } from './numeros.js';
 
 export const STORIES = { largura: 1080, altura: 1920 };
-const W = 1080, H = 1920;
+const W = 1080;
 // Painel dos itens: margem lateral e recheio. Tudo fica entre 150 e 1770 de altura: acima e abaixo disso
 // o Instagram mostra o nome do perfil e a barra de resposta.
 const PX = 60, PW = W - 2 * PX, PAD = 56, CX = PX + PAD, CW = PW - 2 * PAD;

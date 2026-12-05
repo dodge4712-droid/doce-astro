@@ -1,7 +1,6 @@
 // Serviço de pedidos: cálculo e nome do cliente.
 import * as C from '../motor/index.js';
 import { S, ctxCalc } from '../nucleo/estado.js';
-import { p } from '../nucleo/icones.js';
 
 // ================= Etapa 2: pedidos, clientes, agenda, produção e compras =================
 export const ATIVOS = ['orcamento', 'confirmado', 'producao', 'pronto'];

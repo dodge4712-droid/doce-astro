@@ -2,7 +2,7 @@
 import * as C from '../motor/index.js';
 import { salvarLocal } from '../nucleo/armazenamento.js';
 import { S, ctxCalc, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, cab, copiarTexto, toast } from '../nucleo/interface.js';
 import { gravarRegistro } from '../nucleo/registros.js';
 import { ir, render } from '../nucleo/rotas.js';

@@ -1,7 +1,7 @@
 // Tela Agenda: calendário do mês com os pedidos de cada dia.
 import * as C from '../motor/index.js';
 import { S, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, cab } from '../nucleo/interface.js';
 import { render } from '../nucleo/rotas.js';
 import { MESES, dataCurta, esc, hoje } from '../nucleo/util.js';

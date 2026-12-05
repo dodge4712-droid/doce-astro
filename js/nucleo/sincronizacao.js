@@ -12,6 +12,7 @@ export function agendarSync(ms) { clearTimeout(timerSync); timerSync = setTimeou
 export async function chamar(corpo) {
   const r = await fetch(S.meta.url, {
     method: 'POST', redirect: 'follow',
+    signal: AbortSignal.timeout(60000), // sem resposta em 1 min, a sincronização é liberada para tentar de novo
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(corpo)
   });

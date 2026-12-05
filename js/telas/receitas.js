@@ -1,7 +1,7 @@
 // Telas de receitas: lista e editor (ingredientes, custos, lucro, opções de venda).
 import * as C from '../motor/index.js';
 import { S, cfg, ctxCalc, lista } from '../nucleo/estado.js';
-import { I, p } from '../nucleo/icones.js';
+import { I } from '../nucleo/icones.js';
 import { abas, abrirFolha, confirmar, toast } from '../nucleo/interface.js';
 import { excluirRegistro, gravarRegistro } from '../nucleo/registros.js';
 import { ir, render, trocarEnderecoSemDesenhar } from '../nucleo/rotas.js';
@@ -169,7 +169,6 @@ export function htmlEditor() {
   h += '</div><aside class="painel"><div class="bloco" id="resumo" aria-live="polite"></div></aside></div>';
   return h;
 }
-export function lerCaminho(o, cam) { return cam.split('.').reduce((a, k) => (a === undefined || a === null ? undefined : a[k]), o); }
 export function gravarCaminho(o, cam, v) {
   const ks = cam.split('.'); let a = o;
   for (let i = 0; i < ks.length - 1; i++) { if (a[ks[i]] === undefined || a[ks[i]] === null) a[ks[i]] = {}; a = a[ks[i]]; }
